@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F8 Marketing — Garage Door Growth Proposal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+    .section { padding: 80px 0; border-bottom: 1px solid #1a1a1a; }
+    .label { color: #3b82f6; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+    .title { font-size: clamp(28px, 4vw, 40px); font-weight: 900; letter-spacing: -0.5px; margin-bottom: 16px; }
+    .subtitle { color: #777; font-size: 16px; max-width: 620px; line-height: 1.7; }
+    .highlight { color: #3b82f6; }
+
+    /* COVER */
+    .cover {
+      background: linear-gradient(135deg, #0a0a0a 0%, #0d1a2e 100%);
+      padding: 100px 0 80px;
+      border-bottom: 1px solid #1a1a1a;
+      text-align: center;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: #0d1a2e;
+      border: 1px solid #1e3a5f;
+      color: #3b82f6;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+    .cover h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 900; letter-spacing: -2px; margin-bottom: 16px; line-height: 1.05; }
+    .cover p { color: #666; font-size: 17px; max-width: 520px; margin: 0 auto 40px; }
+    .cover-meta { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+    .cover-meta-item .val { font-size: 13px; color: #fff; font-weight: 700; }
+    .cover-meta-item .key { font-size: 11px; color: #444; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* OPPORTUNITY */
+    .opportunity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+    .opp-card { background: #111; border: 1px solid #1e1e1e; border-radius: 12px; padding: 24px; }
+    .opp-card.red { border-left: 3px solid #ef4444; }
+    .opp-card.green { border-left: 3px solid #4ade80; }
+    .opp-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .opp-card.red h4 { color: #ef4444; }
+    .opp-card.green h4 { color: #4ade80; }
+    .opp-card ul { list-style: none; }
+    .opp-card ul li { font-size: 14px; color: #888; padding: 5px 0; border-bottom: 1px solid #1a1a1a; }
+    .opp-card ul li:last-child { border-bottom: none; }
+    .opp-card ul li::before { content: "→ "; color: #444; }
+
+    /* STATS ROW */
+    .stats-row {
+      display: flex;
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    .stat-box { flex: 1; min-width: 140px; padding: 28px 20px; text-align: center; border-right: 1px solid #1e1e1e; }
+    .stat-box:last-child { border-right: none; }
+    .stat-box .num { font-size: 32px; font-weight: 900; color: #3b82f6; }
+    .stat-box .lbl { font-size: 11px; color: #555; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* STRATEGY */
+    .strategy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 40px; }
+    .strategy-card { background: #111; border: 1px solid #1e1e1e; border-radius: 12px; padding: 24px; transition: border-color 0.2s; }
+    .strategy-card:hover { border-color: #3b82f6; }
+    .strategy-num { font-size: 12px; font-weight: 800; color: #3b82f6; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    .strategy-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+    .strategy-card p { font-size: 14px; color: #666; line-height: 1.6; }
+
+    /* ANGLES */
+    .angles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 14px; margin-top: 40px; }
+    .angle-card { background: #111; border: 1px solid #1e1e1e; border-radius: 12px; padding: 22px; }
+    .angle-num { color: #3b82f6; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .angle-card h4 { font-size: 16px; margin-bottom: 8px; }
+    .angle-card p { font-size: 13px; color: #666; line-height: 1.6; }
+
+    /* PROJECTION TABLE */
+    .proj-table { width: 100%; border-collapse: collapse; margin-top: 40px; border-radius: 12px; overflow: hidden; }
+    .proj-table th { background: #111; padding: 14px 20px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #555; text-align: left; border-bottom: 1px solid #1e1e1e; }
+    .proj-table td { padding: 16px 20px; font-size: 14px; border-bottom: 1px solid #111; background: #0d0d0d; color: #888; }
+    .proj-table tr:last-child td { border-bottom: none; }
+    .proj-table td:first-child { font-weight: 700; color: #fff; }
+    .proj-table td.blue { color: #3b82f6; font-weight: 700; }
+    .proj-table td.green { color: #4ade80; font-weight: 700; }
+
+    /* ROI CALLOUT */
+    .roi-callout { background: #0d1f0d; border: 1px solid #1a3a1a; border-radius: 14px; padding: 36px; margin-top: 40px; text-align: center; }
+    .roi-callout h3 { font-size: 22px; font-weight: 900; margin-bottom: 10px; }
+    .roi-callout p { color: #666; font-size: 15px; max-width: 560px; margin: 0 auto; }
+    .roi-numbers { display: flex; justify-content: center; gap: 50px; margin: 28px 0; flex-wrap: wrap; }
+    .roi-num .val { font-size: 42px; font-weight: 900; color: #4ade80; }
+    .roi-num .lbl { font-size: 12px; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+    /* DELIVERABLES */
+    .deliverables-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 40px; }
+    .deliverable { display: flex; gap: 16px; background: #111; border: 1px solid #1e1e1e; border-radius: 12px; padding: 20px; align-items: flex-start; }
+    .deliverable-icon { font-size: 24px; flex-shrink: 0; }
+    .deliverable h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .deliverable p { font-size: 13px; color: #666; line-height: 1.5; }
+
+    /* RECURRING */
+    .recurring-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 40px; }
+    .recurring-card { background: #111; border: 1px solid #1e1e1e; border-radius: 12px; padding: 24px; text-align: center; }
+    .recurring-icon { font-size: 32px; margin-bottom: 14px; }
+    .recurring-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .recurring-card p { font-size: 13px; color: #666; line-height: 1.5; }
+
+    /* CTA */
+    .cta-section { padding: 80px 0; text-align: center; }
+    .cta-section h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 900; margin-bottom: 14px; letter-spacing: -0.5px; }
+    .cta-section p { color: #666; font-size: 16px; margin-bottom: 14px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .cta-btn { display: inline-block; background: #3b82f6; color: #fff; padding: 16px 40px; border-radius: 8px; font-weight: 800; font-size: 16px; margin-top: 20px; }
+    .cta-sub { margin-top: 16px; color: #333; font-size: 13px; }
+
+    footer { padding: 30px 40px; text-align: center; color: #2a2a2a; font-size: 12px; border-top: 1px solid #111; }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .opportunity-grid { grid-template-columns: 1fr; }
+      .cover h1 { font-size: 36px; }
+      .cover-meta { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="container">
+      <div class="cover-badge">Prepared by F8 Marketing</div>
+      <h1>Garage Door<br><span style="color:#3b82f6;">Growth Proposal</span></h1>
+      <p>A data-backed plan to generate consistent, recurring leads through AI-powered Meta advertising in the Fort Mill & Charlotte market.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <div class="val">Jack Hallett</div>
+          <div class="key">Prepared By</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="val">F8 Marketing</div>
+          <div class="key">Agency</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="val">Fort Mill / Charlotte</div>
+          <div class="key">Target Market</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="val">May 2026</div>
+          <div class="key">Date</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARKET OPPORTUNITY -->
+  <div class="section">
+    <div class="container">
+      <div class="label">The Market</div>
+      <h2 class="title">You're Sitting on One of<br><span class="highlight">the Best Markets in the Carolinas</span></h2>
+      <p class="subtitle">Fort Mill and Baxter Village are among the fastest-growing, highest-income suburbs in the Southeast. Homeowners here spend money on their properties — and garage doors are one of the first things they call about when something breaks.</p>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="num">$151K</div>
+          <div class="lbl">Median Household Income</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">31.7%</div>
+          <div class="lbl">Households Over $200K</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">$549K</div>
+          <div class="lbl">Median Home Value</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">40</div>
+          <div class="lbl">Median Age (Homeowners)</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">1,500+</div>
+          <div class="lbl">Homes w/ Garages Locally</div>
+        </div>
+      </div>
+
+      <div class="opportunity-grid" style="margin-top:24px;">
+        <div class="opp-card red">
+          <h4>The Problem Right Now</h4>
+          <ul>
+            <li>Most garage door companies rely on word of mouth</li>
+            <li>No consistent lead generation system in place</li>
+            <li>Missing urgent leads that go to whoever shows up first online</li>
+            <li>No retargeting — lost visitors never come back</li>
+            <li>Competitors in Charlotte already running ads</li>
+          </ul>
+        </div>
+        <div class="opp-card green">
+          <h4>The Opportunity</h4>
+          <ul>
+            <li>High-income homeowners who don't price shop</li>
+            <li>Urgent service = fast decision, fast close</li>
+            <li>Fort Mill market still relatively uncontested on Meta</li>
+            <li>Multiple revenue streams: repair, replace, maintain</li>
+            <li>Every customer is a potential recurring maintenance client</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY META -->
+  <div class="section">
+    <div class="container">
+      <div class="label">Why Meta Ads</div>
+      <h2 class="title">Why Facebook & Instagram<br><span class="highlight">Win for Garage Doors</span></h2>
+      <p class="subtitle">Garage door issues are urgent. When a spring snaps or a door won't open, people reach for their phone immediately. Meta puts your business in front of them before they even think to Google.</p>
+
+      <div class="strategy-grid">
+        <div class="strategy-card">
+          <div class="strategy-num">Reason 01</div>
+          <h3>Urgency Converts Fast</h3>
+          <p>A broken garage door isn't something homeowners wait on. Meta ads catch them in the moment — scroll, click, call. Same-day service messaging crushes in this niche.</p>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-num">Reason 02</div>
+          <h3>Visual = Trust</h3>
+          <p>Before/after photos of door replacements, videos of spring repairs, team on-site footage — all build instant credibility. High-income homeowners want to see who's coming to their home.</p>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-num">Reason 03</div>
+          <h3>Low Local Competition</h3>
+          <p>Most garage door companies in Fort Mill aren't running paid Meta ads. That means cheaper leads, less auction competition, and your ads showing to the full audience uncontested.</p>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-num">Reason 04</div>
+          <h3>Retargeting = More Closes</h3>
+          <p>Someone visits your site but doesn't call? We retarget them with follow-up ads for 30-90 days. Warm audiences close at 2-3x the rate of cold traffic.</p>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-num">Reason 05</div>
+          <h3>Recurring Lead Flow</h3>
+          <p>Unlike referrals that come and go, Meta ads run 24/7. Wake up every morning with new leads in the pipeline — no slow weeks, no dry spells.</p>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-num">Reason 06</div>
+          <h3>Scalable on Demand</h3>
+          <p>Slow week? Increase the budget. Booked out? Pause or reduce. Full control over lead volume — no other channel gives you this kind of flexibility.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AD ANGLES -->
+  <div class="section">
+    <div class="container">
+      <div class="label">Ad Strategy</div>
+      <h2 class="title">The Angles That Will<br><span class="highlight">Drive Your Leads</span></h2>
+      <p class="subtitle">Every ad runs one message. These are the six proven angles we'll test and scale specifically for your market.</p>
+
+      <div class="angles-grid">
+        <div class="angle-card">
+          <div class="angle-num">Angle 01</div>
+          <h4>The Urgency Hook</h4>
+          <p>"Garage door won't open? We're 20 minutes away in Fort Mill." Catches people mid-emergency and drives immediate calls.</p>
+        </div>
+        <div class="angle-card">
+          <div class="angle-num">Angle 02</div>
+          <h4>Free Inspection Offer</h4>
+          <p>"Free 10-point garage door inspection — book in 60 seconds." Low barrier entry that fills the calendar and uncovers repair opportunities.</p>
+        </div>
+        <div class="angle-card">
+          <div class="angle-num">Angle 03</div>
+          <h4>Before & After</h4>
+          <p>Old broken door → brand new installation. Visual transformation ads are the highest-performing format for home services. Stops the scroll instantly.</p>
+        </div>
+        <div class="angle-card">
+          <div class="angle-num">Angle 04</div>
+          <h4>Price Transparency</h4>
+          <p>"Spring replacement from $199. Same day service." Removes price anxiety upfront — high-income homeowners appreciate honesty over hidden fees.</p>
+        </div>
+        <div class="angle-card">
+          <div class="angle-num">Angle 05</div>
+          <h4>Social Proof</h4>
+          <p>Google review screenshots, customer testimonial videos, number of doors serviced locally. Trust = calls in this niche.</p>
+        </div>
+        <div class="angle-card">
+          <div class="angle-num">Angle 06</div>
+          <h4>Seasonal Urgency</h4>
+          <p>"Summer heat warps springs. Get yours checked before it fails." Proactive messaging that generates leads before the emergency happens.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTIONS -->
+  <div class="section">
+    <div class="container">
+      <div class="label">Growth Projections</div>
+      <h2 class="title">What to Expect<br><span class="highlight">Month by Month</span></h2>
+      <p class="subtitle">Conservative projections based on real garage door industry benchmarks and the Fort Mill/Charlotte market. Numbers assume fast follow-up on every lead.</p>
+
+      <table class="proj-table">
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>Ad Budget/Mo</th>
+            <th>Est. Leads</th>
+            <th>Est. Jobs (25%)</th>
+            <th>Revenue Generated</th>
+            <th>ROAS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Month 1 (Testing)</td>
+            <td>$600–$900</td>
+            <td class="blue">20–40</td>
+            <td>5–10 jobs</td>
+            <td class="green">$2,500–$5,000</td>
+            <td class="green">4x–8x</td>
+          </tr>
+          <tr>
+            <td>Month 2–3 (Scaling)</td>
+            <td>$900–$1,800</td>
+            <td class="blue">40–80</td>
+            <td>10–20 jobs</td>
+            <td class="green">$5,000–$10,000</td>
+            <td class="green">6x–10x</td>
+          </tr>
+          <tr>
+            <td>Month 4–6 (Optimized)</td>
+            <td>$1,800–$3,000</td>
+            <td class="blue">80–140</td>
+            <td>20–35 jobs</td>
+            <td class="green">$10,000–$17,500</td>
+            <td class="green">6x–10x</td>
+          </tr>
+          <tr>
+            <td>Month 7–12 (Automated)</td>
+            <td>$3,000+</td>
+            <td class="blue">140+</td>
+            <td>35+ jobs</td>
+            <td class="green">$17,500+/mo</td>
+            <td class="green">8x+</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="roi-callout">
+        <h3>The Math is Simple</h3>
+        <div class="roi-numbers">
+          <div class="roi-num">
+            <div class="val">$500</div>
+            <div class="lbl">Avg Job Value</div>
+          </div>
+          <div class="roi-num">
+            <div class="val">$25</div>
+            <div class="lbl">Est. Cost Per Lead</div>
+          </div>
+          <div class="roi-num">
+            <div class="val">4 Leads</div>
+            <div class="lbl">= 1 Job = $500 Revenue</div>
+          </div>
+        </div>
+        <p>Every $100 in ad spend generates an estimated $400–$800 in revenue. And that's before any recurring maintenance plan revenue is factored in.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECURRING REVENUE -->
+  <div class="section">
+    <div class="container">
+      <div class="label">Long-Term Strategy</div>
+      <h2 class="title">Turn One-Time Jobs Into<br><span class="highlight">Recurring Revenue</span></h2>
+      <p class="subtitle">Every repair lead is a door to a long-term maintenance relationship. High-income homeowners in Fort Mill will pay a premium for a trusted local crew they never have to think about.</p>
+
+      <div class="recurring-grid">
+        <div class="recurring-card">
+          <div class="recurring-icon">🔧</div>
+          <h4>Annual Maintenance Plan</h4>
+          <p>$99–$149/year per home. Spring check, lubrication, safety inspection. Predictable recurring income on autopilot.</p>
+        </div>
+        <div class="recurring-card">
+          <div class="recurring-icon">📲</div>
+          <h4>Automated Follow-Up</h4>
+          <p>Every repair customer gets an automated text 6 months later. "Time for your annual check?" — converts past customers into recurring revenue.</p>
+        </div>
+        <div class="recurring-card">
+          <div class="recurring-icon">🏘️</div>
+          <h4>Neighborhood Domination</h4>
+          <p>Finish a job in Baxter Village → door hanger on 10 neighboring homes. One ad lead can turn into an entire street of customers.</p>
+        </div>
+        <div class="recurring-card">
+          <div class="recurring-icon">⭐</div>
+          <h4>Review Generation</h4>
+          <p>Automated text after every job asking for a Google review. Stack 50+ reviews in 90 days — makes every future lead easier to close.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELIVERABLES -->
+  <div class="section">
+    <div class="container">
+      <div class="label">What We Handle</div>
+      <h2 class="title">Everything Taken Care Of.<br><span class="highlight">You Just Answer the Calls.</span></h2>
+      <p class="subtitle">Full service from setup to optimization to reporting. No learning curve on your end — just leads coming in.</p>
+
+      <div class="deliverables-grid">
+        <div class="deliverable">
+          <div class="deliverable-icon">⚙️</div>
+          <div>
+            <h4>Full Account Setup</h4>
+            <p>Meta Business Manager, pixel, campaign structure, and targeting. Done right from day one.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="deliverable-icon">✍️</div>
+          <div>
+            <h4>AI-Powered Ad Copy</h4>
+            <p>15-25 ad variations per month. Natural, local, never salesy — sounds like a real person from Fort Mill.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="deliverable-icon">🎨</div>
+          <div>
+            <h4>Creative Production</h4>
+            <p>Static images, before/after carousels, and video ads. Built for mobile — where your customers are.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="deliverable-icon">📊</div>
+          <div>
+            <h4>Daily Optimization</h4>
+            <p>Checked every single day. Scale what works, cut what doesn't. Zero wasted spend.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="deliverable-icon">🔄</div>
+          <div>
+            <h4>Retargeting System</h4>
+            <p>Everyone who visits your site gets followed up with ads. Warm leads close at 2-3x the rate.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="deliverable-icon">📈</div>
+          <div>
+            <h4>Weekly Reports</h4>
+            <p>Clear numbers every Monday — leads, cost per lead, spend, jobs. No guessing.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="deliverable-icon">📞</div>
+          <div>
+            <h4>Monthly Strategy Call</h4>
+            <p>30 minutes every month reviewing what worked, what didn't, and the plan for next month.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="deliverable-icon">🛡️</div>
+          <div>
+            <h4>Full Policy Compliance</h4>
+            <p>Every ad reviewed before launch. No account flags, no surprises, no downtime.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="container">
+      <div class="label" style="text-align:center;">Next Steps</div>
+      <h2>Let's Get Your<br>First Leads Coming In</h2>
+      <p>No complicated onboarding. No long setup time. We can have your first campaign live within 7 days of getting started — and the leads start flowing from there.</p>
+      <a href="mailto:marketingjackh@gmail.com" class="cta-btn">Connect with F8 Marketing →</a>
+      <div class="cta-sub">Reach out to Jack directly to get the conversation started.</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 F8 Marketing · All revenue figures are projections based on industry benchmarks for the garage door repair niche.</p>
+  </footer>
+
+</body>
+</html>
